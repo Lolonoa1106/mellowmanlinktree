@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Furie's Mellow Man | Linktree</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    /* Modern CSS Variables for Consistent Design System */
+    :root {
+        --spacing-xs: 4px;
+        --spacing-sm: 8px;
+        --spacing-md: 16px;
+        --spacing-lg: 24px;
+        --spacing-xl: 32px;
+        --spacing-2xl: 48px;
+        --border-radius-sm: 12px;
+        --border-radius-md: 16px;
+        --border-radius-lg: 20px;
+        --glass-bg-primary: rgba(255, 255, 255, 0.15);
+        --glass-bg-secondary: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --glass-hover-bg: rgba(255, 255, 255, 0.25);
+        --glass-hover-border: rgba(255, 255, 255, 0.3);
+        --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.12);
+        --shadow-medium: 0 12px 48px rgba(0, 0, 0, 0.18);
+        --shadow-heavy: 0 20px 64px rgba(0, 0, 0, 0.25);
+        --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        --transition-quick: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Enhanced Glassmorphism Button Styles */
+    .glass-button {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(24px);
+        background: var(--glass-bg-primary);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-light);
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .glass-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.5s;
+    }
+    
+    .glass-button:hover::before {
+        left: 100%;
+    }
+    
+    .glass-button:hover {
+        background: var(--glass-hover-bg);
+        border: 1px solid var(--glass-hover-border);
+        box-shadow: var(--shadow-medium);
+        transform: translateY(-2px);
+    }
+    
+    .glass-button:active {
+        transform: translateY(0px);
+        box-shadow: var(--shadow-light);
+        transition: var(--transition-quick);
+    }
+    
+    .glass-button:focus {
+        outline: none;
+        box-shadow: var(--shadow-light), 0 0 0 2px rgba(255, 255, 255, 0.4);
+    }
+    
+    /* Enhanced Contract Container */
+    .contract-container {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: var(--shadow-light);
+        transition: var(--transition-smooth);
+    }
+    
+    .contract-container:hover {
+        background: rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: var(--shadow-medium);
+        transform: translateY(-1px);
+    }
+    
+    /* Refined Copy Button */
+    .copy-btn {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: var(--glass-bg-secondary);
+        border: 1px solid var(--glass-border);
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .copy-btn:hover {
+        background: var(--glass-bg-primary);
+        border: 1px solid var(--glass-hover-border);
+        transform: scale(1.05);
+    }
+    
+    .copy-btn:active {
+        transform: scale(0.95);
+        transition: var(--transition-quick);
+    }
+    
+    .copy-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+    }
+    
+    /* Perfect Typography System */
+    .title-primary {
+        color: #ffffff !important;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+    
+    .subtitle-primary {
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+    }
+    
+    /* Enhanced Logo Effects */
+    .logo-glow {
+        box-shadow: 
+            0 0 30px rgba(255, 255, 255, 0.2),
+            0 0 60px rgba(255, 255, 255, 0.1),
+            0 4px 20px rgba(0, 0, 0, 0.3);
+        transition: var(--transition-smooth);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .logo-glow:hover {
+        box-shadow: 
+            0 0 40px rgba(255, 255, 255, 0.3),
+            0 0 80px rgba(255, 255, 255, 0.15),
+            0 8px 32px rgba(0, 0, 0, 0.4);
+        transform: scale(1.05) rotate(1deg);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Perfect Spacing System */
+    .content-container {
+        gap: var(--spacing-md) !important;
+    }
+    
+    .header-section {
+        margin-bottom: var(--spacing-2xl);
+    }
+    
+    /* Enhanced Mobile Responsiveness */
+    @media (max-width: 768px) {
+        :root {
+            --spacing-md: 12px;
+            --spacing-lg: 20px;
+            --spacing-xl: 24px;
+            --spacing-2xl: 28px;
+        }
+        
+        .glass-button {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .header-section {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        /* Enhanced contract title mobile layout */
+        .contract-container .d-flex {
+            flex-wrap: wrap;
+            gap: var(--spacing-xs) !important;
+        }
+        
+        .copy-btn {
+            margin-left: 2px !important;
+            min-width: 24px !important;
+            height: 24px !important;
+            padding: 4px !important;
+        }
+        
+        .copy-btn svg {
+            width: 12px !important;
+            height: 12px !important;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        /* Ultra-mobile optimizations */
+        .contract-container .d-flex {
+            justify-content: center !important;
+            align-items: center !important;
+        }
+        
+        .copy-btn {
+            margin-left: var(--spacing-xs) !important;
+            transform: scale(0.9);
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.0);
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.85);
+        }
+    }
+    
+    /* Sophisticated Micro-interactions */
+    .glass-button svg {
+        transition: var(--transition-smooth);
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+    
+    .glass-button:hover svg {
+        transform: scale(1.1) rotate(2deg);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+    
+    /* Smooth Performance Optimizations */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Enhanced Focus States for Accessibility */
+    .glass-button:focus-visible,
+    .copy-btn:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.8);
+        outline-offset: 2px;
+    }
+    
+    /* Loading State Animation (for future enhancement) */
+    @keyframes shimmer {
+        0% { background-position: -200px 0; }
+        100% { background-position: calc(200px + 100%) 0; }
+    }
+    
+    .loading-shimmer {
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        background-size: 200px 100%;
+        animation: shimmer 2s infinite;
+    }
+
+    /* Dark overlay enhancement */
+    .bg-overlay {
+        background: linear-gradient(
+            135deg,
+            rgba(0, 0, 0, 0.4) 0%,
+            rgba(0, 0, 0, 0.2) 50%,
+            rgba(0, 0, 0, 0.3) 100%
+        );
+    }
+</style>
+</head>
+<body><div style="background-image:url(bg.webp);background-size:cover;background-position:center;min-height:100vh;width:100%;margin:0;padding:0;position:relative;font-family:Inter, sans-serif" class="text-center py-4 py-md-5 overflow-hidden d-flex align-items-center container-fluid">
+  <!-- Enhanced Dark overlay for better contrast -->
+  <div class="bg-overlay" style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1"></div>
+  
+  <div class="w-100 justify-content-center mx-0 row" style="position:relative;z-index:2">
+    <div class="px-3 px-md-4 col-xl-5 col-lg-6 col-md-8 col-sm-10 col-11">
+      <!-- Logo and Title Section -->
+      <div class="header-section">
+        <img src="/logo.png" alt="Kek Token Logo" class="rounded-circle mb-3 mb-md-4 logo-glow" style="width:clamp(140px, 28vw, 200px);height:clamp(140px, 28vw, 200px);object-fit:cover;max-width:200px;max-height:200px"/>
+        <h1 class="title-primary mb-2 mb-md-3" style="font-weight:900;font-size:clamp(1.75rem, 4.5vw, 2.25rem)">Mellow Man</h1>
+        <p class="text-white subtitle-primary mb-0" style="font-weight:500;font-size:clamp(1rem, 2.8vw, 1.2rem);opacity:0.95">made by 𝓜𝓪𝓽𝓽 𝓕𝓾𝓻𝓲𝓮</p>
+      </div>
+      
+      <!-- Links and Actions Section -->
+      <div class="d-flex flex-column content-container">
+        <!-- Website Link -->
+        <a href="https://mellowmanofmatt.wtf" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="bi bi-globe me-2">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z"></path>
+          </svg>
+            Website
+        </a>
+
+        <!-- Telegram Link -->
+        <a href="https://t.me/MellowMan_erc20" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="bi bi-telegram me-2">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.30c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"></path>
+          </svg>
+          Telegram
+        </a>
+
+        <!-- Twitter Link -->
+        <a href="https://x.comMellowMan_erc20" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="bi bi-twitter-x me-2">
+            <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
+          </svg>
+          Twitter
+        </a>
+        
+        <!-- Twitter Community Link -->
+        <a href="https://meme.mellowmanofmatt.wtf" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" class="bi bi-people me-2">
+            <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"></path>
+          </svg>
+          Meme Maker
+        </a>
+
+         <!-- Twitter Community Link -->
+         <a href="https://dextools.io" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <img src="dextools.svg" width="18px" class="bi bi-people me-2" />
+          Dextools
+        </a>
+        
+        <!-- DexScreener Link -->
+        <a href="https://dexscreener.com/ethereum/0xTBA" target="_blank" rel="noopener noreferrer" class="btn btn-lg w-100 text-start d-flex align-items-center justify-content-center glass-button text-white" style="border-radius:var(--border-radius-md);font-weight:600;font-size:clamp(1rem, 2.5vw, 1.1rem);padding:clamp(0.875rem, 2.2vw, 1.125rem) clamp(1.25rem, 3.2vw, 1.75rem);text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 103" width="20" height="20" fill="currentColor" class="me-2">
+            <path d="M8.92092 6.21822C9.52567 6.63374 10.0997 7.05613 10.6634 7.46478C11.9823 8.43661 13.2259 9.34664 14.5858 10.0094C15.4058 10.4078 17.0526 10.1365 17.7633 9.49773C31.9083 -3.14987 50.1362 -3.16704 64.0488 9.45309C64.7595 10.0987 66.3824 10.4146 67.2093 10.0334C68.5417 9.41875 69.7581 8.54307 71.0598 7.60901C71.6133 7.21409 72.1805 6.80544 72.775 6.40366C72.6247 6.74363 72.4846 7.07673 72.3479 7.4064C72.0575 8.10008 71.7773 8.76628 71.4118 9.38098C65.6273 19.1474 57.3932 26.1563 47.7855 31.5684C47.1876 31.9083 46.0737 31.7263 45.4007 31.3761C42.3906 29.8204 39.4762 29.8376 36.4695 31.3658C35.7862 31.7126 34.6758 31.9186 34.0881 31.5855C24.3506 26.0601 15.9798 18.9585 10.2056 8.95859C9.881 8.40227 9.61792 7.80131 9.34458 7.16601C9.20792 6.86038 9.07125 6.54445 8.92092 6.22165V6.21822ZM0.00341667 83.4706L0.0136667 83.4637C6.84358 68.8759 7.544 53.536 7.14425 38.0106C7.00075 32.5299 7.91983 27.2655 10.0962 22.2552C10.3935 21.5684 10.7283 20.8988 11.0973 20.1536C11.2613 19.8205 11.4356 19.4702 11.6167 19.0993C12.0506 19.6282 12.4845 20.1433 12.9082 20.655C14.227 22.2312 15.4878 23.7422 16.6973 25.3012C16.9535 25.6378 16.9467 26.4654 16.7314 26.8775C12.5016 34.9097 17.8487 43.1274 26.6022 43.7489C26.8618 43.773 27.1181 43.821 27.3675 43.8932C27.4632 43.9172 27.5486 43.9378 27.6203 43.955C28.4335 47.729 26.896 49.8512 23.7014 51.2695C22.1263 51.9666 20.6503 52.911 19.0684 53.924C18.3133 54.4117 17.5548 54.8855 16.7895 55.3526C17.4694 55.7612 18.1459 56.1768 18.819 56.5991C20.2506 57.4886 21.6036 58.3299 23.0318 59.0098C27.1249 60.9535 30.012 64.1506 31.5803 68.3333C33.661 73.8896 35.547 79.5283 37.433 85.1636C38.1027 87.1622 38.7689 89.1608 39.4454 91.156C39.5343 91.4101 39.6163 91.6642 39.6983 91.9218C40.0741 93.0722 40.4499 94.2363 41.1743 95.3661C41.5501 94.0749 41.9123 92.7803 42.2744 91.4856C43.0739 88.6182 43.8734 85.7508 44.7993 82.928C46.289 78.3847 47.9222 73.8896 49.6954 69.4528C51.6292 64.6314 54.7043 60.8265 59.4637 58.6355C60.7108 58.0586 61.8895 57.3375 63.1776 56.5545C63.8267 56.1527 64.4793 55.7612 65.1353 55.3801C64.2812 54.8649 63.4646 54.343 62.6685 53.8382C60.9226 52.7255 59.2723 51.6747 57.5162 50.8883C54.3797 49.4907 53.6827 47.1761 54.2327 44.0099C54.6906 43.9069 55.1518 43.821 55.6165 43.7283C56.6518 43.5292 57.6938 43.33 58.7018 43.0003C65.3164 40.8472 68.2445 34.5148 65.5283 27.9695C64.8381 26.3005 64.9508 25.2806 66.1808 24.0272C67.1341 23.0554 67.9678 21.9599 68.8663 20.7786C69.2729 20.2394 69.6966 19.6866 70.1476 19.1165C72.3035 22.6604 73.7112 26.3967 74.1212 30.3596C74.5927 34.8719 74.6678 39.4426 74.6576 43.9824C74.6371 52.3615 74.9173 60.7097 77.1449 68.8072C78.0777 72.2 79.2257 75.5242 80.4044 78.9308C80.9374 80.4692 81.4738 82.0214 82 83.6079L77.0766 79.5214L76.8853 79.3634L71.3605 74.779L65.8153 83.9994L63.1844 88.3813C60.2973 85.5962 57.5674 82.9589 54.6291 80.1155L49.3913 88.8758L49.3469 88.9479C46.5863 93.5667 43.8119 98.2095 40.9453 103C38.0719 98.1992 35.2566 93.5014 32.4276 88.7727L32.3763 88.6869L27.2445 80.1189C25.4268 81.8703 23.6741 83.5633 21.8769 85.2975L21.8667 85.3078L18.6857 88.3813L15.6005 83.2371L15.5971 83.2336L15.5458 83.1443C13.8888 80.3799 12.2351 77.6258 10.5336 74.7824L8.0155 76.86C5.3095 79.0922 2.65817 81.2796 0.0136667 83.4637L0 83.4912L0.00341667 83.4706ZM53.9048 55.3629L53.915 55.356L53.9082 55.3663L53.9048 55.3629ZM53.9082 55.3663C53.9082 55.3629 53.9048 55.3629 53.9048 55.3629L53.9082 55.3663ZM41.369 76.0839L40.9419 77.4507C40.754 76.8635 40.5661 76.2797 40.3816 75.6993L40.3782 75.6925C37.7918 67.5572 35.3557 59.8924 27.4461 55.095C32.9743 53.9412 33.2544 50.1019 33.2954 45.8506C33.3228 42.6775 34.5732 39.786 36.9683 37.5848C39.5787 35.181 42.2266 35.1501 44.8301 37.5367C47.7308 40.1947 48.9028 43.7455 48.6636 47.5298C48.4381 51.0806 49.5485 53.3059 52.7192 54.5284C52.9583 54.6177 53.1702 54.7894 53.4401 55.0057C53.5768 55.1156 53.7305 55.2358 53.9082 55.3663C46.3983 59.9954 43.9725 67.7529 41.369 76.0839ZM31.8741 36.7572C28.6795 38.6425 24.7503 38.4227 22.4441 36.2867C20.541 34.5251 20.3702 32.4303 21.4532 29.975L25.5259 32.626L25.5293 32.6295L31.8741 36.7572ZM50.0063 36.7675C51.7283 35.6377 53.4401 34.5182 55.1723 33.385L60.3998 29.9578V29.9647C61.4522 32.4715 61.3223 34.556 59.3953 36.3142C57.0823 38.4193 53.1838 38.6253 50.0063 36.7675Z"/>
+          </svg>
+          DexScreener
+        </a>
+        
+        
+
+        <!-- Contract Address Section -->
+        <div class="contract-container" style="border-radius:var(--border-radius-md);padding:clamp(1rem, 2.5vw, 1.25rem);margin-top:var(--spacing-lg)">
+          <div class="text-center">
+            <div class="text-white mb-3 d-flex align-items-center justify-content-center gap-2" style="font-weight:600;font-size:clamp(0.9rem, 2.3vw, 1rem);letter-spacing:-0.01em">
+              Contract Address
+              <button class="copy-btn" onclick="copyContract()" style="border:none;border-radius:var(--border-radius-sm);padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:28px;height:28px;flex-shrink:0;margin-left:4px" title="Copy contract address" aria-label="Copy contract address">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="white">
+                  <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1Z"/>
+                  <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="text-white" style="font-family:'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;font-size:clamp(0.75rem, 1.8vw, 0.85rem);opacity:0.95;word-break:break-all;line-height:1.4;letter-spacing:0.01em;text-align:center" id="contractAddress">0XTBA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyContract() {
+    const contractAddress = document.getElementById('contractAddress').textContent;
+    
+    // Modern clipboard API with fallback
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(contractAddress).then(function() {
+        showCopyFeedback();
+      }, function(err) {
+        fallbackCopy(contractAddress);
+      });
+    } else {
+      fallbackCopy(contractAddress);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+      document.execCommand('copy');
+      showCopyFeedback();
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+    
+    document.body.removeChild(textArea);
+  }
+
+  function showCopyFeedback() {
+    const button = document.querySelector('.copy-btn');
+    const originalHTML = button.innerHTML;
+    const originalBackground = button.style.background;
+    const originalBorder = button.style.border;
+    const originalTransform = button.style.transform;
+    
+    // Show success state with enhanced visual feedback
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="18" height="18" fill="white" style="filter:drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3))"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>';
+    button.style.background = 'linear-gradient(135deg, rgba(34, 197, 94, 0.4), rgba(34, 197, 94, 0.2))';
+    button.style.border = '1px solid rgba(34, 197, 94, 0.6)';
+    button.style.transform = 'scale(1.1)';
+    button.style.boxShadow = '0 0 0 2px rgba(34, 197, 94, 0.3), 0 8px 24px rgba(34, 197, 94, 0.2)';
+    
+    // Reset after 2.5 seconds with smooth transition
+    setTimeout(() => {
+      button.style.transition = 'all 0.4s cubic-bezier(0.23, 1, 0.32, 1)';
+      button.innerHTML = originalHTML;
+      button.style.background = originalBackground || 'var(--glass-bg-secondary)';
+      button.style.border = originalBorder || '1px solid var(--glass-border)';
+      button.style.transform = originalTransform || 'scale(1)';
+      button.style.boxShadow = '';
+      
+      // Remove transition after animation completes
+      setTimeout(() => {
+        button.style.transition = '';
+      }, 400);
+    }, 2500);
+  }
+
+  // Add keyboard navigation support
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target.classList.contains('copy-btn')) {
+        e.preventDefault();
+        copyContract();
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
